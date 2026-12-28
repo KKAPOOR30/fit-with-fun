@@ -1,1 +1,8 @@
-export type { PoseLandmark, TrackingStatus } from './types.ts'
+export { PoseSession } from './PoseSession.ts'
+export type {
+  CameraError,
+  PipelineFps,
+  PoseHudState,
+  PoseLandmark,
+  TrackingStatus,
+} from './types.ts'

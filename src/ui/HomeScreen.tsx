@@ -1,7 +1,11 @@
 import '../app/App.css'
 import './HomeScreen.css'
 
-export function HomeScreen() {
+type HomeScreenProps = {
+  onStart: () => void
+}
+
+export function HomeScreen({ onStart }: HomeScreenProps) {
   return (
     <main className="app-shell">
       <section className="home-card">
@@ -17,7 +21,9 @@ export function HomeScreen() {
           <li>Allow camera access when the browser asks.</li>
           <li>Stand far enough back that your full body is in frame.</li>
         </ul>
-        <p className="status">Project setup is ready. Camera tracking comes next.</p>
+        <button type="button" className="primary-button" onClick={onStart}>
+          Start camera
+        </button>
       </section>
     </main>
   )

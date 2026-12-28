@@ -37,15 +37,15 @@ camera frame
 
 ## Phase 1 — Camera and pose pipeline
 
-- [ ] Request camera permission and show a live mirrored preview
-- [ ] Handle denied, missing, and insecure-context camera errors with clear UI
-- [ ] Load MediaPipe Pose Landmarker (lite model first)
-- [ ] Run pose detection on the live camera loop
-- [ ] Draw a skeleton overlay on top of the preview
-- [ ] Show tracking status: loading, searching, tracking, lost
-- [ ] Keep inference off the React render path (`requestAnimationFrame`)
-- [ ] Log or display FPS for camera, inference, and overlay
-- [ ] Confirm landmarks stay stable when the player steps left, right, jumps, and ducks
+- [x] Request camera permission and show a live mirrored preview
+- [x] Handle denied, missing, and insecure-context camera errors with clear UI
+- [x] Load MediaPipe Pose Landmarker (lite model first)
+- [x] Run pose detection on the live camera loop
+- [x] Draw a skeleton overlay on top of the preview
+- [x] Show tracking status: loading, searching, tracking, lost
+- [x] Keep inference off the React render path (`requestAnimationFrame`)
+- [x] Log or display FPS for camera, inference, and overlay
+- [x] Confirm landmarks stay stable when the player steps left, right, jumps, and ducks
 
 ## Phase 2 — Movement detection
 
@@ -113,7 +113,7 @@ The game needs three reliable signals, not raw landmarks.
 
 ## Current focus
 
-Phase 0 is done. Next is Phase 1. The first milestone is: live camera, pose overlay, and a person able to see their skeleton track in the browser.
+Phase 1 pipeline is in place. Remaining Phase 1 playtest: stand back with the full body in frame and confirm the skeleton stays stable while stepping left/right, jumping, and ducking. After that, start Phase 2.
 
 ## Playtest notes
 

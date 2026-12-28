@@ -11,7 +11,9 @@ npm install
 npm run dev
 ```
 
-Open the local URL Vite prints, usually `http://localhost:5173`.
+`npm install` also copies the MediaPipe WASM files and downloads the lite pose model.
+
+Open the local URL Vite prints, usually `http://localhost:5173`. Click **Start camera** and allow camera access.
 
 Other useful commands:
 
@@ -19,15 +21,17 @@ Other useful commands:
 npm run lint
 npm run typecheck
 npm run build
+npm run setup:mediapipe
 ```
 
 ## Camera and play space
 
-- The browser will ask for camera permission once tracking is added. Allow it to play.
+- Allow camera permission when the browser asks.
 - Camera access works on `localhost`. Any other host needs HTTPS.
 - Stand far enough back that your head, hips, and feet are visible.
 - Leave room to step left and right, jump, and duck.
 - A laptop webcam works if you can step back. A phone propped up a few meters away is often easier.
+- The tracker screen shows whether pose tracking is loading, searching, tracking, or lost, plus camera, inference, and overlay FPS.
 
 ## Project layout
 

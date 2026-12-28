@@ -38,11 +38,13 @@
   margin-top: 8px;
 }
 
-.status {
-  margin: 0;
-  padding: 12px 14px;
+.home-card .primary-button {
+  border: 0;
   border-radius: 12px;
-  background: var(--accent-bg);
-  color: var(--text-h);
-  font-weight: 600;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: #052e1f;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
