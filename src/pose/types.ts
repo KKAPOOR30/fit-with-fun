@@ -35,4 +35,20 @@ export type PoseHudState = {
   status: TrackingStatus
   fps: PipelineFps
   error: CameraError | null
+  calibration: 'waiting' | 'holding' | 'ready'
+  calibrationProgress: number
+  calibrationHint: string
+  player: {
+    lane: 'left' | 'center' | 'right'
+    jumping: boolean
+    ducking: boolean
+    tracking: boolean
+  }
+  debug: {
+    centerX: number
+    hipRise: number
+    ankleRise: number
+    shoulderDrop: number
+    confidence: number
+  } | null
 }

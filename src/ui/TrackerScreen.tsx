@@ -12,6 +12,16 @@ const INITIAL_HUD: PoseHudState = {
   status: 'loading',
   fps: { camera: 0, inference: 0, overlay: 0 },
   error: null,
+  calibration: 'waiting',
+  calibrationProgress: 0,
+  calibrationHint: 'Stand in view so the camera can find you.',
+  player: {
+    lane: 'center',
+    jumping: false,
+    ducking: false,
+    tracking: false,
+  },
+  debug: null,
 }
 
 export function TrackerScreen({ onExit }: TrackerScreenProps) {
@@ -46,7 +56,7 @@ export function TrackerScreen({ onExit }: TrackerScreenProps) {
       <header className="tracker-header">
         <div>
           <p className="eyebrow">Fit With Fun</p>
-          <h1>Pose tracker</h1>
+          <h1>Move detector</h1>
         </div>
         <button type="button" className="ghost-button" onClick={onExit}>
           Back
@@ -59,6 +69,18 @@ export function TrackerScreen({ onExit }: TrackerScreenProps) {
         <p className={`tracker-status status-${hud.status}`}>
           {hud.error ? 'Could not start' : trackingStatusLabel(hud.status)}
         </p>
+        {!hud.error && hud.calibration !== 'ready' ? (
+          <div className="calibration-banner">
+            <p>Stand here</p>
+            <span>{hud.calibrationHint}</span>
+            <div className="calibration-meter" aria-hidden="true">
+              <div
+                className="calibration-meter-fill"
+                style={{ width: `${Math.round(hud.calibrationProgress * 100)}%` }}
+              />
+            </div>
+          </div>
+        ) : null}
       </section>
 
       {hud.error ? (
@@ -77,7 +99,41 @@ export function TrackerScreen({ onExit }: TrackerScreenProps) {
         </section>
       ) : (
         <section className="tracker-hud">
-          <p>Stand back so your head, hips, and feet are visible.</p>
+          <p>{hud.calibrationHint}</p>
+          <dl className="move-grid">
+            <div>
+              <dt>Lane</dt>
+              <dd>{hud.player.lane}</dd>
+            </div>
+            <div>
+              <dt>Jump</dt>
+              <dd>{hud.player.jumping ? 'yes' : 'no'}</dd>
+            </div>
+            <div>
+              <dt>Duck</dt>
+              <dd>{hud.player.ducking ? 'yes' : 'no'}</dd>
+            </div>
+            <div>
+              <dt>Tracking</dt>
+              <dd>{hud.player.tracking ? 'yes' : 'no'}</dd>
+            </div>
+            <div>
+              <dt>Confidence</dt>
+              <dd>{hud.debug ? hud.debug.confidence.toFixed(2) : '—'}</dd>
+            </div>
+            <div>
+              <dt>Center X</dt>
+              <dd>{hud.debug ? hud.debug.centerX.toFixed(2) : '—'}</dd>
+            </div>
+            <div>
+              <dt>Hip rise</dt>
+              <dd>{hud.debug ? hud.debug.hipRise.toFixed(2) : '—'}</dd>
+            </div>
+            <div>
+              <dt>Shoulder drop</dt>
+              <dd>{hud.debug ? hud.debug.shoulderDrop.toFixed(2) : '—'}</dd>
+            </div>
+          </dl>
           <dl className="fps-grid">
             <div>
               <dt>Camera</dt>

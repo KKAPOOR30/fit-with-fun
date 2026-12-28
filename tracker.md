@@ -51,15 +51,15 @@ camera frame
 
 The game needs three reliable signals, not raw landmarks.
 
-- [ ] Define a calibration pose: player standing, full body in frame, facing the camera
-- [ ] Add a short “stand here” calibration step before play
-- [ ] Detect horizontal lane from hip/shoulder center: left, center, right
-- [ ] Add lane hysteresis so the player does not flicker between lanes
-- [ ] Detect jump from a rise in hip/shoulder height plus feet leaving the baseline
-- [ ] Detect duck from a drop in head/shoulder height relative to the calibrated stand
-- [ ] Ignore brief tracking dropouts without instantly failing the player
-- [ ] Expose a small typed player state: `{ lane, jumping, ducking, tracking }`
-- [ ] Add a debug HUD that shows lane, jump, duck, and confidence
+- [x] Define a calibration pose: player standing, full body in frame, facing the camera
+- [x] Add a short “stand here” calibration step before play
+- [x] Detect horizontal lane from hip/shoulder center: left, center, right
+- [x] Add lane hysteresis so the player does not flicker between lanes
+- [x] Detect jump from a rise in hip/shoulder height plus feet leaving the baseline
+- [x] Detect duck from a drop in head/shoulder height relative to the calibrated stand
+- [x] Ignore brief tracking dropouts without instantly failing the player
+- [x] Expose a small typed player state: `{ lane, jumping, ducking, tracking }`
+- [x] Add a debug HUD that shows lane, jump, duck, and confidence
 - [ ] Tune thresholds on a real webcam with a person standing a few meters back
 
 ## Phase 3 — First playable runner
@@ -113,14 +113,14 @@ The game needs three reliable signals, not raw landmarks.
 
 ## Current focus
 
-Phase 1 pipeline is in place. Remaining Phase 1 playtest: stand back with the full body in frame and confirm the skeleton stays stable while stepping left/right, jumping, and ducking. After that, start Phase 2.
+Phase 2 movement detection is in place. Remaining playtest: stand a few meters back with the full body in frame, finish calibration, then check lane, jump, and duck on the debug HUD and tune thresholds if needed.
 
 ## Playtest notes
 
 Record threshold and feel issues here while tuning.
 
-- Lane sensitivity:
-- Jump threshold:
-- Duck threshold:
-- Camera distance:
-- Browser / device:
+- Lane sensitivity: default lane width is max(0.18, 1.7 × shoulder width), hysteresis 0.025
+- Jump threshold: hip rise ≥ 0.07 and ankle rise ≥ 0.05 of calibrated body height
+- Duck threshold: shoulder drop ≥ 0.11 of calibrated body height
+- Camera distance: live check asked the player to step back because feet were out of frame
+- Browser / device: Chromium localhost; synthetic landmark checks passed for lane, jump, duck, and dropout grace

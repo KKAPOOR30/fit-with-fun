@@ -9,8 +9,6 @@ export function drawPoseOverlay(
   width: number,
   height: number,
 ): void {
-  context.clearRect(0, 0, width, height)
-
   if (!landmarks || landmarks.length === 0) {
     return
   }

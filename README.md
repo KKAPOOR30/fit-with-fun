@@ -13,7 +13,7 @@ npm run dev
 
 `npm install` also copies the MediaPipe WASM files and downloads the lite pose model.
 
-Open the local URL Vite prints, usually `http://localhost:5173`. Click **Start camera** and allow camera access.
+Open the local URL Vite prints, usually `http://localhost:5173`. Click **Start camera** and allow camera access. Stand back until your head, hips, and feet are visible, then hold still while the detector calibrates.
 
 Other useful commands:
 
@@ -32,6 +32,7 @@ npm run setup:mediapipe
 - Leave room to step left and right, jump, and duck.
 - A laptop webcam works if you can step back. A phone propped up a few meters away is often easier.
 - The tracker screen shows whether pose tracking is loading, searching, tracking, or lost, plus camera, inference, and overlay FPS.
+- After calibration, the debug HUD shows lane, jump, duck, tracking, and confidence.
 
 ## Project layout
 

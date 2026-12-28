@@ -1,4 +1,5 @@
 import type { PoseLandmarker } from '@mediapipe/tasks-vision'
+import { drawLaneGuides, MovementTracker } from '../game/index.ts'
 import {
   describeCameraError,
   isCameraError,
@@ -27,6 +28,7 @@ export class PoseSession {
   private readonly cameraFps = new FpsCounter()
   private readonly inferenceFps = new FpsCounter()
   private readonly overlayFps = new FpsCounter()
+  private readonly movement = new MovementTracker()
 
   private stream: MediaStream | null = null
   private landmarker: PoseLandmarker | null = null
@@ -48,6 +50,7 @@ export class PoseSession {
   async start(): Promise<void> {
     this.stopped = false
     this.status = 'loading'
+    this.movement.reset()
     this.emitHud(true)
 
     try {
@@ -78,6 +81,16 @@ export class PoseSession {
         status: 'idle',
         fps: this.readFps(),
         error: describeStartError(error),
+        calibration: 'waiting',
+        calibrationProgress: 0,
+        calibrationHint: 'Stand in view so the camera can find you.',
+        player: {
+          lane: 'center',
+          jumping: false,
+          ducking: false,
+          tracking: false,
+        },
+        debug: null,
       })
       this.stop()
     }
@@ -93,6 +106,7 @@ export class PoseSession {
     this.stream = null
     this.video.srcObject = null
     this.latestLandmarks = null
+    this.movement.reset()
   }
 
   private loop = (): void => {
@@ -117,6 +131,11 @@ export class PoseSession {
           const pose = result.landmarks[0]
           this.latestLandmarks = pose ? toPoseLandmarks(pose) : null
           this.updateStatus(now)
+          this.movement.update(
+            this.latestLandmarks,
+            this.status === 'tracking',
+            now,
+          )
         } catch (error) {
           console.warn('Pose inference failed for a camera frame.', error)
         }
@@ -124,6 +143,15 @@ export class PoseSession {
 
       const context = this.canvas.getContext('2d')
       if (context) {
+        const movement = this.movement.snapshot()
+        context.clearRect(0, 0, this.canvas.width, this.canvas.height)
+        drawLaneGuides(
+          context,
+          movement.pose,
+          movement.player.lane,
+          this.canvas.width,
+          this.canvas.height,
+        )
         drawPoseOverlay(
           context,
           this.latestLandmarks,
@@ -173,10 +201,16 @@ export class PoseSession {
     }
 
     this.lastHudAt = now
+    const movement = this.movement.snapshot()
     this.onHud({
       status: this.status,
       fps: this.readFps(),
       error: null,
+      calibration: movement.calibration,
+      calibrationProgress: movement.calibrationProgress,
+      calibrationHint: movement.calibrationHint,
+      player: movement.player,
+      debug: movement.debug,
     })
   }
 
