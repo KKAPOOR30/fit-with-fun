@@ -1,0 +1,48 @@
+.home-card {
+  width: min(560px, 100%);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-card h1 {
+  margin: 0 0 12px;
+  color: var(--text-h);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 0 0 20px;
+  color: var(--text);
+}
+
+.setup-list {
+  margin: 0 0 24px;
+  padding-left: 1.2rem;
+  color: var(--text);
+}
+
+.setup-list li + li {
+  margin-top: 8px;
+}
+
+.status {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-weight: 600;
+}
